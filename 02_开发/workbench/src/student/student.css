@@ -1,0 +1,30 @@
+/* 学生端 H5 全局基座：只服务手机竖屏，不继承教师端桌面样式 */
+:root {
+  --s-bg: #F2F5FA;
+  --s-card: #FFFFFF;
+  --s-ink: #0F2C4C;
+  --s-ink-2: #4A5C74;
+  --s-ink-3: #8494A8;
+  --s-line: #E4EAF2;
+  --s-blue: #2F6DE0;
+  --s-green: #14A06B;
+  --s-amber: #E08A19;
+  --s-red: #D9483B;
+  --s-radius: 14px;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--s-bg);
+  color: var(--s-ink);
+  font-family: "Noto Sans SC", -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+body { min-height: 100vh; }
+
+input, button { font-family: inherit; }

@@ -1,0 +1,38 @@
+# 依赖与构建产物
+node_modules/
+dist/
+.venv/
+.venv_old*/
+__pycache__/
+*.pyc
+runtime/
+
+# 数据与运行时（绝不上传）
+data/
+*.db
+*.db-journal
+*.sqlite3
+*.log
+*.err
+_ld/
+xyb_profile/
+*_cookies.json
+*_state.json
+lark_env.json
+xyb_login.json
+xyb_keepalive.json
+*.cred
+secrets*.json
+
+# 凭据
+.env
+*.env
+!*.env.example
+config.local.py
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

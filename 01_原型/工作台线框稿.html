@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>教师个人工作台 · 线框稿 v0.1</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<style>
+  :root{
+    --ink:#2b2b30; --ink-2:#6f6f78; --ink-3:#9a9aa2;
+    --line:#b8b8c2; --line-soft:#d8d8de;
+    --fill:#ececed; --fill-2:#f4f4f5; --bg:#f6f6f7; --card:#ffffff;
+    --mark:#5b5bd6;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--bg); color:var(--ink); font-size:14px; line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .topbar{
+    height:56px; background:#fff; border-bottom:1.5px solid var(--line-soft);
+    display:flex; align-items:center; gap:14px; padding:0 20px; position:sticky; top:0; z-index:20;
+  }
+  .brand{display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.5px; font-size:14px;}
+  .brand i{width:22px; height:22px; border:1.5px dashed var(--line); border-radius:6px; display:block;}
+  .badge{font-size:11px; color:var(--ink-2); border:1px dashed var(--line); padding:1px 7px; border-radius:20px; font-weight:400;}
+  .topbar .spacer{flex:1;}
+  .clock{font-size:12px; color:var(--ink-2);}
+  .legend{display:flex; gap:16px; font-size:11px; color:var(--ink-3); align-items:center;}
+  .lg-item{display:flex; align-items:center; gap:5px;}
+  .sw-dash{width:18px; height:10px; border:1.5px dashed var(--line); border-radius:2px;}
+  .sw-fill{width:18px; height:10px; background:var(--fill); border-radius:2px;}
+  .sw-n{width:14px; height:14px; border-radius:50%; background:var(--mark); color:#fff; font-size:9px; display:flex; align-items:center; justify-content:center;}
+
+  .shell{display:flex; min-height:calc(100vh - 56px);}
+  .nav{width:186px; flex:0 0 186px; background:#fff; border-right:1.5px solid var(--line-soft); padding:14px 10px; position:sticky; top:56px; align-self:flex-start; height:calc(100vh - 56px);}
+  .nav a{display:flex; align-items:center; gap:9px; padding:9px 10px; border-radius:8px; color:var(--ink-2); text-decoration:none; font-size:13px; margin-bottom:3px;}
+  .nav a .dot{width:8px; height:8px; border:1.5px solid var(--line); border-radius:2px; flex:0 0 8px;}
+  .nav a.active{background:var(--fill-2); color:var(--ink); font-weight:700;}
+  .nav a.active .dot{background:var(--mark); border-color:var(--mark);}
+  .nav .navline{margin:14px 10px 8px; font-size:10px; color:var(--ink-3); letter-spacing:2px;}
+
+  .main{flex:1; padding:22px 26px 60px; max-width:1340px;}
+  .pagetitle{display:flex; align-items:baseline; gap:10px; margin-bottom:4px;}
+  .pagetitle h1{font-size:20px; letter-spacing:.5px;}
+  .pagetitle span{font-size:12px; color:var(--ink-3);}
+  .pagesub{font-size:12px; color:var(--ink-2); margin-bottom:18px;}
+
+  .box{border:1.5px dashed var(--line); border-radius:10px; background:var(--card); padding:16px 14px 14px; position:relative; margin-top:10px;}
+  .box.solid{border-style:solid; border-color:var(--line-soft);}
+  .box-title{position:absolute; top:-9px; left:12px; background:var(--card); padding:0 6px; font-size:11px; color:var(--ink-3); letter-spacing:1px;}
+  .ph{background:var(--fill); border-radius:6px; height:14px;}
+  .ph.tall{height:52px;} .ph.mid{height:28px;}
+  .ph.w60{width:60%;} .ph.w40{width:40%;} .ph.w80{width:80%;} .ph.w30{width:30%;}
+  .stack{display:flex; flex-direction:column; gap:9px;}
+  .hstack{display:flex; gap:14px;}
+  .grow{flex:1; min-width:0;}
+  .btn-wf{display:inline-flex; align-items:center; justify-content:center; gap:6px; border:1.5px dashed var(--line); border-radius:6px; padding:5px 12px; font-size:12px; color:var(--ink-2); background:#fff; white-space:nowrap;}
+  .btn-wf.primary{border-style:solid; background:var(--ink); color:#fff; border-color:var(--ink);}
+  .btn-wf.sm{padding:3px 9px; font-size:11px;}
+  .chip{display:inline-flex; align-items:center; border:1px solid var(--line-soft); border-radius:20px; padding:2px 10px; font-size:11px; color:var(--ink-2); background:var(--fill-2);}
+  .tag{font-size:11px; padding:1px 8px; border-radius:20px; border:1px solid var(--line); color:var(--ink-2);}
+  .tag.on{background:var(--ink); color:#fff; border-color:var(--ink);}
+  .tag.off{opacity:.45;}
+  .light{width:8px; height:8px; border-radius:50%; background:var(--ink-3); display:inline-block; margin-right:5px;}
+  .light.g{background:#3f9f6b;} .light.r{background:#c0524e;} .light.y{background:#b8912f;}
+
+  table.wt{width:100%; border-collapse:collapse; font-size:12.5px;}
+  table.wt th{text-align:left; font-weight:500; color:var(--ink-3); font-size:11px; letter-spacing:.5px; border-bottom:1.5px solid var(--line-soft); padding:7px 8px; white-space:nowrap;}
+  table.wt td{border-bottom:1px dashed var(--line-soft); padding:7px 8px; color:var(--ink-2);}
+  table.wt td .ph{height:11px;}
+  .num{font-variant-numeric:tabular-nums; color:var(--ink);}
+
+  .n{display:inline-flex; align-items:center; justify-content:center; width:15px; height:15px; border-radius:50%; background:var(--mark); color:#fff; font-size:9px; font-weight:700; vertical-align:super; margin-left:3px;}
+  .notes{margin-top:18px; border-top:1.5px dashed var(--line); padding-top:12px; font-size:12px; color:var(--ink-2); display:grid; grid-template-columns:1fr 1fr; gap:7px 26px;}
+  .notes li{display:flex; gap:8px; list-style:none; line-height:1.5;}
+  .notes li b{flex:0 0 15px; height:15px; border-radius:50%; background:var(--mark); color:#fff; font-size:9px; font-weight:700; display:flex; align-items:center; justify-content:center; margin-top:4px;}
+  .view{display:none;} .view.active{display:block;}
+
+  .stats{display:grid; grid-template-columns:repeat(4,1fr); gap:12px;}
+  .stat{border:1.5px dashed var(--line); border-radius:10px; padding:12px 14px; background:#fff;}
+  .stat .k{font-size:11px; color:var(--ink-3); letter-spacing:.5px;}
+  .stat .v{font-size:22px; font-weight:700; margin-top:2px; color:var(--ink);}
+  .stat .v small{font-size:11px; font-weight:400; color:var(--ink-3); margin-left:4px;}
+
+  .course{border:1.5px dashed var(--line); border-radius:10px; padding:12px 14px; background:#fff; display:flex; gap:14px; align-items:center; flex-wrap:wrap;}
+  .course .when{flex:0 0 92px; font-weight:700; font-size:15px; font-variant-numeric:tabular-nums;}
+  .course .when small{display:block; font-size:11px; font-weight:400; color:var(--ink-3);}
+  .course .meta{flex:1; min-width:180px;}
+  .course .meta .t{font-weight:700; font-size:13.5px;}
+  .course .meta .s{font-size:12px; color:var(--ink-2); margin-top:2px;}
+  .course .ops{display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end;}
+  .math{font-family:ui-monospace,Consolas,monospace; font-size:12px; background:var(--fill-2); border:1px solid var(--line-soft); border-radius:6px; padding:10px 12px; color:var(--ink-2); white-space:pre-wrap; line-height:1.8;}
+
+  .listrow{display:flex; align-items:center; gap:10px; padding:7px 0; border-bottom:1px dashed var(--line-soft); font-size:12.5px; color:var(--ink-2);}
+  .listrow .grow{color:var(--ink);}
+  .footnote{font-size:11px; color:var(--ink-3); margin-top:14px; line-height:1.7;}
+  @media (max-width:1080px){
+    .hstack{flex-direction:column;} .stats{grid-template-columns:repeat(2,1fr);} .notes{grid-template-columns:1fr;}
+    .nav{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand"><i></i>教师个人工作台 <span class="badge">线框稿 v0.1 · 待确认</span></div>
+  <div class="spacer"></div>
+  <div class="legend">
+    <span class="lg-item"><span class="sw-dash"></span>区域</span>
+    <span class="lg-item"><span class="sw-fill"></span>待填内容</span>
+    <span class="lg-item"><span class="sw-n">1</span>批注</span>
+  </div>
+  <div class="clock">｜2026-11-27 周五 · 第 13 教学周</div>
+</div>
+
+<div class="shell">
+  <nav class="nav">
+    <div class="navline">日常工作</div>
+    <a href="#today" data-view="today"><span class="dot"></span>今日驾驶舱</a>
+    <a href="#attend" data-view="attend"><span class="dot"></span>课堂考勤</a>
+    <a href="#score" data-view="score"><span class="dot"></span>过程性成绩</a>
+    <a href="#report" data-view="report"><span class="dot"></span>岗位实习周报</a>
+    <div class="navline">建设与备课</div>
+    <a href="#build" data-view="build"><span class="dot"></span>专业建设</a>
+    <a href="#build" data-view="build"><span class="dot"></span>备课资源</a>
+    <div class="navline">其他</div>
+    <a href="#today" data-view="today"><span class="dot"></span>设置 / 连接</a>
+  </nav>
+
+  <main class="main">
+
+  <!-- ========== 视图：今日驾驶舱 ========== -->
+  <section class="view active" id="view-today">
+    <div class="pagetitle"><h1>今日驾驶舱</h1><span>2026-11-27 星期五 · 第 13 教学周</span></div>
+    <div class="pagesub">今天有 2 堂课 · 待批周报 12 份 · 学习通已连接</div>
+
+    <div class="stats" style="margin-bottom:6px;">
+      <div class="stat"><div class="k">今日课时</div><div class="v">4 <small>课时</small></div></div>
+      <div class="stat"><div class="k">本周平均出勤率</div><div class="v">94.2 <small>%</small></div></div>
+      <div class="stat"><div class="k">待批周报</div><div class="v">12 <small>份</small></div></div>
+      <div class="stat"><div class="k">质量监测材料</div><div class="v">11/16 <small>已归</small></div></div>
+    </div>
+
+    <div class="box"><span class="box-title">今日课程 <span class="n">1</span></span>
+      <div class="stack">
+        <div class="course">
+          <div class="when">14:30<small>15:15 第 5 节</small></div>
+          <div class="meta">
+            <div class="t">路由交换技术　计网25级01班</div>
+            <div class="s">5-6 节 · 西208 + 计算机基础实训室三 · 应到 45 人 · 实到 41 人</div>
+          </div>
+          <div class="ops">
+            <span class="tag on">签到中 剩 18 分钟<span class="n">2</span></span>
+            <span class="btn-wf sm">看名单</span>
+            <span class="btn-wf sm">复制出勤汇报</span>
+            <span class="btn-wf sm primary">统计考勤</span>
+          </div>
+        </div>
+        <div class="course">
+          <div class="when">16:40<small>17:25 第 7 节</small></div>
+          <div class="meta">
+            <div class="t">路由交换技术　计应25级01班</div>
+            <div class="s">7-8 节 · 西101 + UI/UE 实训室 · 应到 42 人 · 签到未开始</div>
+          </div>
+          <div class="ops">
+            <span class="tag off">未到点 · 16:10 开签</span>
+            <span class="btn-wf sm">课表详情</span>
+            <span class="btn-wf sm">提前建签到</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hstack" style="align-items:flex-start;">
+      <div class="box grow" style="flex:1.2;">
+        <span class="box-title">今日待办 <span class="n">3</span></span>
+        <div class="stack" style="gap:2px;">
+          <div class="listrow"><span class="tag">高</span><span class="grow">计网25级60班 张×× 等 12 份岗位实习周报待批</span><span class="btn-wf sm">去批阅</span></div>
+          <div class="listrow"><span class="tag">中</span><span class="grow">过程性成绩：任务十七 尚有 8 人未录</span><span class="btn-wf sm">去登记</span></div>
+          <div class="listrow"><span class="tag">中</span><span class="grow">专业质量监测自查材料 11-30 截止</span><span class="btn-wf sm">查进度</span></div>
+          <div class="listrow"><span class="tag">低</span><span class="grow">下周课次《MSTP 协议原理》课件待生成</span><span class="btn-wf sm">生成</span></div>
+        </div>
+      </div>
+
+      <div class="box" style="flex:1;">
+        <span class="box-title">一句话指令 <span class="n">4</span></span>
+        <div class="stack">
+          <div class="ph mid" style="display:flex; align-items:center; padding:0 10px; color:var(--ink-3); font-size:12px; background:#fff; border:1.5px solid var(--line-soft);">
+            输入指令，例如「计网25级01班 5-6节 出勤汇报」
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <span class="chip">统计考勤</span>
+            <span class="chip">出勤汇报</span>
+            <span class="chip">登记成绩</span>
+            <span class="chip">批周报</span>
+            <span class="chip">查课表</span>
+            <span class="chip">补建签到</span>
+          </div>
+          <div class="footnote" style="margin-top:2px;">所有操作都可以用一句话触发，效果等同在对话里跟我说。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="box solid"><span class="box-title">系统连接状态 <span class="n">5</span></span>
+      <div class="hstack" style="gap:28px; font-size:12.5px;">
+        <span><span class="light g"></span>学习通　正常 · 12 分钟前校验</span>
+        <span><span class="light g"></span>飞书多维表格　正常</span>
+        <span><span class="light r"></span>校友邦　未登录 <span class="btn-wf sm" style="margin-left:6px;">去登录</span></span>
+        <span style="margin-left:auto; color:var(--ink-3);">每日 07:00 自动调度</span>
+      </div>
+    </div>
+
+    <ol class="notes">
+      <li><b>1</b>课程卡与学习通课堂一一对应，四态：未到点 / 签到中 / 已结束 / 已被取消。</li>
+      <li><b>2</b>倒计时是唯一强提醒，剩余不足 5 分钟转为高亮警示。</li>
+      <li><b>3</b>待办池跨四个模块聚合，点击直达对应页面并带上筛选条件。</li>
+      <li><b>4</b>指令框是统一入口，先做指令联想，不做自由聊天。</li>
+      <li><b>5</b>三个外部系统的登录状态红绿灯，红灯时相关按钮全部置灰。</li>
+    </ol>
+  </section>
+
+  <!-- ========== 视图：课堂考勤 ========== -->
+  <section class="view" id="view-attend">
+    <div class="pagetitle"><h1>课堂考勤</h1><span>签到任务 · 点名明细 · 出勤汇报 · 课时统计</span></div>
+    <div class="pagesub">筛选：计网25级01班 · 第 13 周 · 全部状态</div>
+
+    <div class="hstack" style="align-items:flex-start;">
+      <div class="box" style="flex:0 0 300px;">
+        <span class="box-title">签到任务列表 <span class="n">1</span></span>
+        <div class="stack" style="gap:2px;">
+          <div class="listrow"><span class="light g"></span><span class="grow">11-27 5-6节 · 西208<br><span style="font-size:11px; color:var(--ink-3)">14:00 发起 · 进行中</span></span><span class="tag on">进行</span></div>
+          <div class="listrow"><span class="light g"></span><span class="grow">11-26 5-6节 · 西208<br><span style="font-size:11px; color:var(--ink-3)">已签 41/45 · 迟到 2</span></span><span class="tag">完成</span></div>
+          <div class="listrow"><span class="light y"></span><span class="grow">11-25 1-2节 · 西208<br><span style="font-size:11px; color:var(--ink-3)">已签 39/45 · 请假 3</span></span><span class="tag">完成</span></div>
+          <div class="listrow"><span class="light r"></span><span class="grow">11-24 5-6节 · 西208<br><span style="font-size:11px; color:var(--ink-3)">未创建（登录态失效）</span></span><span class="tag">补建</span></div>
+        </div>
+        <div class="footnote">历史任务保留 12 周，可回看名单并补录。</div>
+      </div>
+
+      <div class="box grow">
+        <span class="box-title">点名明细 <span class="n">2</span></span>
+        <table class="wt">
+          <thead><tr><th style="width:90px">学号</th><th style="width:90px">姓名</th><th style="width:90px">状态</th><th style="width:90px">来源</th><th style="width:90px">签到时间</th><th>备注</th></tr></thead>
+          <tbody>
+            <tr><td class="num">2503010112</td><td>王 ××</td><td><span class="tag">已签</span></td><td>学习通</td><td class="num">14:02</td><td></td></tr>
+            <tr><td class="num">2503010113</td><td>李 ××</td><td><span class="tag">迟到</span></td><td>学习通</td><td class="num">14:41</td><td>超 30 分钟</td></tr>
+            <tr><td class="num">2503010114</td><td>张 ××</td><td><span class="tag">请假</span></td><td>手工</td><td>—</td><td>事假 · 状态 7</td></tr>
+            <tr><td class="num">2503010115</td><td>陈 ××</td><td><span class="tag off">旷课</span></td><td>手工</td><td>—</td><td>待确认<span class="n">3</span></td></tr>
+            <tr><td colspan="6" style="border-bottom:none; padding-top:10px;">
+              <div class="ph w40"></div>
+            </td></tr>
+          </tbody>
+        </table>
+        <div class="hstack" style="margin-top:12px; font-size:12.5px; color:var(--ink-2); gap:22px;">
+          <span>应到 <b class="num">45</b></span><span>实到 <b class="num">41</b></span><span>迟到 <b class="num">2</b></span><span>请假 <b class="num">1</b></span><span>旷课 <b class="num">1</b></span>
+          <span style="margin-left:auto;"><span class="btn-wf sm">导出名单</span> <span class="btn-wf sm">同步到成绩表</span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="box"><span class="box-title">出勤汇报文本 <span class="n">4</span></span>
+      <div class="hstack" style="align-items:flex-start;">
+        <div class="math grow">计网25级01班　《路由交换技术》　11月27日 第5-6节
+应到 45 人，实到 41 人，出勤率 91.1%
+迟到 2 人（李××、赵××）；请假 1 人（张×× 事假）；旷课 1 人（陈××）
+上课地点：西208 + 计算机基础实训室三</div>
+        <div class="stack" style="flex:0 0 132px;">
+          <span class="btn-wf sm primary">复制</span>
+          <span class="btn-wf sm">重新生成</span>
+          <span class="btn-wf sm">改口径</span>
+          <div class="footnote" style="margin-top:0;">模板固定，字段自动填充</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="box"><span class="box-title">课时统计 <span class="n">5</span></span>
+      <table class="wt">
+        <thead><tr><th>班级</th><th>课程</th><th>周课时</th><th>人数</th><th>折算系数</th><th>折算课时</th><th>本月累计</th></tr></thead>
+        <tbody>
+          <tr><td>计网25级01班</td><td>路由交换技术</td><td class="num">4</td><td class="num">45</td><td class="num">1.2</td><td class="num">4.8</td><td class="num">19.2</td></tr>
+          <tr><td>计网25级60班</td><td>路由交换技术</td><td class="num">4</td><td class="num">43</td><td class="num">1.2</td><td class="num">4.8</td><td class="num">19.2</td></tr>
+          <tr><td>计应25级01班</td><td>路由交换技术</td><td class="num">4</td><td class="num">42</td><td class="num">1.2</td><td class="num">4.8</td><td class="num">19.2</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <ol class="notes">
+      <li><b>1</b>左栏是学习通签到活动的镜像，状态由平台回读，不本地臆造。</li>
+      <li><b>2</b>状态码沿用现有口径：已签 / 迟到 / 请假（7、8、12）/ 旷课 / 退学剔除。</li>
+      <li><b>3</b>改状态属写操作，必须二次确认才回写学习通。</li>
+      <li><b>4</b>汇报文本有固定模板，只有数字和姓名变，避免每次临场组织语言。</li>
+      <li><b>5</b>课时折算沿用按班级人数系数的算法，与现有统计保持一致。</li>
+    </ol>
+  </section>
+
+  <!-- ========== 视图：过程性成绩 ========== -->
+  <section class="view" id="view-score">
+    <div class="pagetitle"><h1>过程性成绩</h1><span>班级 × 项目矩阵 · 快速登记 · 统计</span></div>
+    <div class="pagesub">班级：计网25级01班　｜　学期：2026 秋　｜　数据源：飞书多维表格</div>
+
+    <div class="hstack" style="align-items:flex-start;">
+      <div class="box grow" style="flex:1.55;">
+        <span class="box-title">成绩矩阵 <span class="n">1</span></span>
+        <table class="wt">
+          <thead><tr>
+            <th style="width:80px">学号</th><th style="width:80px">姓名</th>
+            <th>任务八</th><th>任务十</th><th>任务十七</th><th>任务二十</th>
+            <th style="width:60px">合计</th><th style="width:60px">等级</th>
+          </tr></thead>
+          <tbody>
+            <tr><td class="num">2503010112</td><td>王 ××</td><td class="num">92</td><td class="num">88</td><td class="num">—</td><td class="num">—</td><td class="num">180</td><td>A</td></tr>
+            <tr><td class="num">2503010113</td><td>李 ××</td><td class="num">85</td><td class="num">90</td><td class="num">—</td><td class="num">—</td><td class="num">175</td><td>A</td></tr>
+            <tr><td class="num">2503010114</td><td>张 ××</td><td class="num">76</td><td class="num">68</td><td class="num">—</td><td class="num">—</td><td class="num">144</td><td>B</td></tr>
+            <tr><td class="num">2503010116</td><td>刘 ××</td><td class="num">58</td><td class="num">62</td><td class="num">—</td><td class="num">—</td><td class="num">120</td><td>D</td></tr>
+            <tr><td colspan="8" style="border-bottom:none; padding-top:10px;"><div class="ph w60"></div></td></tr>
+          </tbody>
+        </table>
+        <div class="hstack" style="margin-top:12px; font-size:12.5px; color:var(--ink-2);">
+          <span>待录：任务十七 8 人 · 任务二十 45 人</span>
+          <span style="margin-left:auto;"><span class="btn-wf sm">批量导入</span> <span class="btn-wf sm">导出</span></span>
+        </div>
+      </div>
+
+      <div class="box" style="flex:0 0 320px;">
+        <span class="box-title">快速登记 <span class="n">2</span></span>
+        <div class="stack">
+          <div class="ph mid" style="display:flex; align-items:center; padding:0 10px; font-size:12px; color:var(--ink-3); background:#fff; border:1.5px solid var(--line-soft);">学号或姓名</div>
+          <div class="hstack" style="gap:8px;">
+            <div class="ph mid grow" style="display:flex; align-items:center; padding:0 10px; font-size:12px; color:var(--ink-3); background:#fff; border:1.5px solid var(--line-soft);">项目</div>
+            <div class="ph mid" style="width:78px; display:flex; align-items:center; padding:0 10px; font-size:12px; color:var(--ink-3); background:#fff; border:1.5px solid var(--line-soft);">分数</div>
+          </div>
+          <div class="ph mid" style="display:flex; align-items:center; padding:0 10px; font-size:12px; color:var(--ink-3); background:#fff; border:1.5px solid var(--line-soft);">加减分原因（可选）</div>
+          <span class="btn-wf primary" style="width:100%;">提交并确认</span>
+          <div class="footnote" style="margin-top:2px;">也支持一句话：「王×× 任务十七 88 分，实验完成好加分」。写入前弹确认。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hstack">
+      <div class="box grow">
+        <span class="box-title">班级分布 <span class="n">3</span></span>
+        <div class="stack" style="gap:8px; padding-top:6px;">
+          <div style="display:flex; align-items:center; gap:10px; font-size:12px;"><span style="width:36px;">A 段</span><div class="ph" style="width:56%; height:12px;"></div><span class="num">12 人</span></div>
+          <div style="display:flex; align-items:center; gap:10px; font-size:12px;"><span style="width:36px;">B 段</span><div class="ph" style="width:72%; height:12px;"></div><span class="num">18 人</span></div>
+          <div style="display:flex; align-items:center; gap:10px; font-size:12px;"><span style="width:36px;">C 段</span><div class="ph" style="width:38%; height:12px;"></div><span class="num">9 人</span></div>
+          <div style="display:flex; align-items:center; gap:10px; font-size:12px;"><span style="width:36px;">D 段</span><div class="ph" style="width:22%; height:12px;"></div><span class="num">6 人</span></div>
+        </div>
+      </div>
+      <div class="box grow">
+        <span class="box-title">需要注意 <span class="n">4</span></span>
+        <div class="stack" style="gap:2px;">
+          <div class="listrow"><span class="grow">刘×× 连续两项低于 65</span><span class="tag">预警</span></div>
+          <div class="listrow"><span class="grow">孙×× 缺考 3 次</span><span class="tag">预警</span></div>
+          <div class="listrow"><span class="grow">全班均分 78.4，较上次 +2.1</span><span class="tag">正常</span></div>
+        </div>
+      </div>
+    </div>
+
+    <ol class="notes">
+      <li><b>1</b>矩阵直接映射飞书表结构，一列一项目，避免多表拼接。</li>
+      <li><b>2</b>登记面板与对话指令等价，都走「生成 → 确认 → 写入」。</li>
+      <li><b>3</b>分布按等级区间自动算，导出后可直接贴进教学质量分析。</li>
+      <li><b>4</b>预警规则先用简单阈值，等运行两轮再调。</li>
+    </ol>
+  </section>
+
+  <!-- ========== 视图：岗位实习周报 ========== -->
+  <section class="view" id="view-report">
+    <div class="pagetitle"><h1>岗位实习周报</h1><span>待批列表 · 双栏批阅 · 批阅台账</span></div>
+    <div class="pagesub">来源：校友邦　｜　待批 12 份 · 已批 87 份 · 未交 3 人</div>
+
+    <div class="hstack" style="align-items:flex-start;">
+      <div class="box" style="flex:0 0 268px;">
+        <span class="box-title">待批列表 <span class="n">1</span></span>
+        <div class="stack" style="gap:2px;">
+          <div class="listrow" style="background:var(--fill-2); border-radius:6px; padding:7px 8px;"><span class="grow">王 ×× · 泸州××科技<br><span style="font-size:11px; color:var(--ink-3)">第 12 周 · 11-26 提交 · 1260 字</span></span><span class="tag on">当前</span></div>
+          <div class="listrow"><span class="grow">李 ×× · 成都××网络<br><span style="font-size:11px; color:var(--ink-3)">第 12 周 · 11-26 提交 · 880 字</span></span></div>
+          <div class="listrow"><span class="grow">张 ×× · 重庆××信息<br><span style="font-size:11px; color:var(--ink-3)">第 12 周 · 11-25 提交 · 640 字</span></span><span class="tag">字数偏少</span></div>
+          <div class="listrow"><span class="grow">陈 ×× · 泸州××通信<br><span style="font-size:11px; color:var(--ink-3)">第 12 周 · 11-25 提交 · 1520 字</span></span></div>
+        </div>
+        <div class="footnote">支持按周次、班级、企业、字数异常筛选。</div>
+      </div>
+
+      <div class="box grow">
+        <span class="box-title">周报正文 <span class="n">2</span></span>
+        <div class="stack" style="gap:10px;">
+          <div style="font-size:12.5px; color:var(--ink-3);">第 12 周 · 2026-11-16 ~ 11-22 · 岗位：网络运维助理</div>
+          <div style="font-size:12px; color:var(--ink-2);">
+            <div style="font-weight:700; color:var(--ink); margin-bottom:3px;">一、本周岗位工作内容</div>
+            <div class="ph w80"></div><div class="ph w60" style="margin-top:6px;"></div>
+          </div>
+          <div style="font-size:12px; color:var(--ink-2);">
+            <div style="font-weight:700; color:var(--ink); margin-bottom:3px;">二、遇到的问题与处理</div>
+            <div class="ph w60"></div><div class="ph w40" style="margin-top:6px;"></div>
+          </div>
+          <div style="font-size:12px; color:var(--ink-2);">
+            <div style="font-weight:700; color:var(--ink); margin-bottom:3px;">三、收获与反思</div>
+            <div class="ph w80"></div>
+          </div>
+          <div style="font-size:12px; color:var(--ink-2);">
+            <div style="font-weight:700; color:var(--ink); margin-bottom:3px;">四、下周计划</div>
+            <div class="ph w40"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="box" style="flex:0 0 330px;">
+        <span class="box-title">评分与批语 <span class="n">3</span></span>
+        <div class="stack" style="gap:9px;">
+          <div style="font-size:12px;">
+            <div style="display:flex; gap:10px; align-items:center; padding:4px 0;"><span style="flex:1;">内容真实性（20）</span><div class="ph" style="width:60px; height:10px;"></div></div>
+            <div style="display:flex; gap:10px; align-items:center; padding:4px 0;"><span style="flex:1;">岗位匹配度（20）</span><div class="ph" style="width:60px; height:10px;"></div></div>
+            <div style="display:flex; gap:10px; align-items:center; padding:4px 0;"><span style="flex:1;">问题与反思（20）</span><div class="ph" style="width:60px; height:10px;"></div></div>
+            <div style="display:flex; gap:10px; align-items:center; padding:4px 0;"><span style="flex:1;">文字规范（20）</span><div class="ph" style="width:60px; height:10px;"></div></div>
+            <div style="display:flex; gap:10px; align-items:center; padding:4px 0;"><span style="flex:1;">下周计划（20）</span><div class="ph" style="width:60px; height:10px;"></div></div>
+          </div>
+          <div style="border-top:1px dashed var(--line-soft); padding-top:9px;">
+            <div style="font-size:11px; color:var(--ink-3); margin-bottom:5px;">AI 建议批语（可编辑）<span class="n">4</span></div>
+            <div class="math" style="font-size:12px; min-height:76px;">本周岗位记录较完整，交换机端口异常排查过程写得具体。建议补充故障定位的排错顺序，反思部分可结合课程中的 VLAN 知识。</div>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <span class="btn-wf sm primary grow">通过</span>
+            <span class="btn-wf sm grow">退回修改</span>
+            <span class="btn-wf sm">跳过</span>
+          </div>
+          <div class="footnote" style="margin-top:0;">提交动作在校友邦内完成，需你在页面上确认后我才回填。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="box"><span class="box-title">批阅台账 <span class="n">5</span></span>
+      <table class="wt">
+        <thead><tr><th>周次</th><th>班级</th><th>应交</th><th>已交</th><th>已批</th><th>退回</th><th>未交名单</th><th>均分</th></tr></thead>
+        <tbody>
+          <tr><td>第 12 周</td><td>计网25级01班</td><td class="num">45</td><td class="num">42</td><td class="num">30</td><td class="num">3</td><td>王×、赵×、孙×</td><td class="num">86.2</td></tr>
+          <tr><td>第 11 周</td><td>计网25级01班</td><td class="num">45</td><td class="num">44</td><td class="num">44</td><td class="num">1</td><td>孙×</td><td class="num">84.7</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <ol class="notes">
+      <li><b>1</b>列表按「字数异常 / 重复提交 / 内容灌水」自动打标，优先批可疑的。</li>
+      <li><b>2</b>正文按固定四段解析，缺段直接标红，不必逐字读。</li>
+      <li><b>3</b>五个维度固定 20 分，与你现有评分口径一致，可改权重。</li>
+      <li><b>4</b>AI 只出建议批语，不代替你判断；批语留空也可以直接提交。</li>
+      <li><b>5</b>台账用于期末汇总和实习指导工作量核算。</li>
+    </ol>
+  </section>
+
+  <!-- ========== 视图：专业建设 ========== -->
+  <section class="view" id="view-build">
+    <div class="pagetitle"><h1>专业建设</h1><span>材料库 · 质量监测 · 备课资源</span></div>
+    <div class="pagesub">计算机网络技术专业 · 2026 级 · 负责人视角</div>
+
+    <div class="hstack" style="align-items:flex-start;">
+      <div class="box grow">
+        <span class="box-title">质量监测自查 <span class="n">1</span></span>
+        <table class="wt">
+          <thead><tr><th style="width:52%">指标项</th><th style="width:70px">分值</th><th style="width:96px">状态</th><th>佐证材料</th></tr></thead>
+          <tbody>
+            <tr><td>专业定位与人才培养方案</td><td class="num">10</td><td><span class="tag on">已完成</span></td><td>人才培养方案 2026 级</td></tr>
+            <tr><td>师资队伍结构与双师比例</td><td class="num">15</td><td><span class="tag">进行中</span></td><td>缺 2 份教师企业实践证明<span class="n">2</span></td></tr>
+            <tr><td>课程体系与课程标准</td><td class="num">20</td><td><span class="tag">进行中</span></td><td>5/8 门课程标准</td></tr>
+            <tr><td>实训条件与基地建设</td><td class="num">20</td><td><span class="tag on">已完成</span></td><td>实训室照片、设备清单</td></tr>
+            <tr><td>教学质量与学生发展</td><td class="num">20</td><td><span class="tag off">未开始</span></td><td>—</td></tr>
+            <tr><td>社会服务与产教融合</td><td class="num">15</td><td><span class="tag off">未开始</span></td><td>—</td></tr>
+          </tbody>
+        </table>
+        <div class="footnote">11-30 截止，目前自查覆盖率 68%。</div>
+      </div>
+
+      <div class="box" style="flex:0 0 300px;">
+        <span class="box-title">材料库 <span class="n">3</span></span>
+        <div class="stack" style="gap:2px;">
+          <div class="listrow"><span class="grow">人才培养方案（2026 级）</span><span class="tag">doc</span></div>
+          <div class="listrow"><span class="grow">质量监测评分表</span><span class="tag">xlsx</span></div>
+          <div class="listrow"><span class="grow">自查报告（修订版）</span><span class="tag">docx</span></div>
+          <div class="listrow"><span class="grow">课程标准 · 路由交换技术</span><span class="tag">doc</span></div>
+          <div class="listrow"><span class="grow">eNSP 实验拓扑包</span><span class="tag">zip</span></div>
+        </div>
+        <div class="footnote">与 G:\doubao-workspace 目录一对一映射，不重复存副本。</div>
+      </div>
+    </div>
+
+    <div class="box"><span class="box-title">备课资源 <span class="n">4</span></span>
+      <table class="wt">
+        <thead><tr><th style="width:70px">周次</th><th style="width:36%">课题</th><th>课件</th><th>讲稿</th><th>实验拓扑</th><th>习题</th><th style="width:96px">状态</th></tr></thead>
+        <tbody>
+          <tr><td>第 13 周</td><td>MSTP 协议原理与配置</td><td><span class="tag on">有</span></td><td><span class="tag on">有</span></td><td><span class="tag">待生成</span></td><td><span class="tag on">有</span></td><td><span class="tag">补拓扑</span></td></tr>
+          <tr><td>第 14 周</td><td>华为堆叠与 mlog 结合配置</td><td><span class="tag">生成中</span></td><td><span class="tag off">缺</span></td><td><span class="tag off">缺</span></td><td><span class="tag off">缺</span></td><td><span class="tag">进行中</span></td></tr>
+          <tr><td>第 15 周</td><td>最长匹配原则与路由选路</td><td><span class="tag off">缺</span></td><td><span class="tag off">缺</span></td><td><span class="tag off">缺</span></td><td><span class="tag off">缺</span></td><td><span class="tag off">未开始</span></td></tr>
+        </tbody>
+      </table>
+      <div class="hstack" style="margin-top:12px; gap:6px;">
+        <span class="btn-wf sm">一键生成课件</span>
+        <span class="btn-wf sm">生成讲稿</span>
+        <span class="btn-wf sm">出实验拓扑</span>
+        <span class="btn-wf sm">出课堂习题</span>
+        <span class="footnote" style="margin:0 0 0 auto;">生成物直接落到对应课程目录</span>
+      </div>
+    </div>
+
+    <ol class="notes">
+      <li><b>1</b>指标项与学校评分表同构，勾进度即出覆盖率，不用另外做汇总。</li>
+      <li><b>2</b>缺什么材料直接点名，比"进行中"有用。</li>
+      <li><b>3</b>材料库只登记路径和元信息，文件本体留在原目录，避免两份不同步。</li>
+      <li><b>4</b>备课按周次排，缺哪一项一眼看出来，生成后自动回填，并保留你的修改痕迹。</li>
+    </ol>
+  </section>
+
+  </main>
+</div>
+
+<script>
+(function(){
+  var navItems = document.querySelectorAll('.nav a');
+  function show(view){
+    document.querySelectorAll('.view').forEach(function(v){
+      v.classList.toggle('active', v.id === 'view-' + view);
+    });
+    navItems.forEach(function(a){
+      a.classList.toggle('active', a.dataset.view === view);
+    });
+  }
+  function fromHash(){
+    var h = (location.hash || '#today').replace('#','');
+    show(h);
+  }
+  navItems.forEach(function(a){
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      var v = a.dataset.view;
+      location.hash = v;
+      show(v);
+    });
+  });
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+})();
+</script>
+</body>
+</html>
